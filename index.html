@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy | Deeplee Ask</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f0f13;
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --primary-accent: #ff4d6d;
+            --secondary-accent: #4d8dff;
+            --text-main: #ffffff;
+            --text-muted: #a0a0b0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 20px;
+        }
+
+        /* Abstract Background blobs */
+        .blobs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .blob-1 {
+            background: var(--primary-accent);
+            top: -100px;
+            left: -100px;
+        }
+
+        .blob-2 {
+            background: var(--secondary-accent);
+            bottom: -100px;
+            right: -100px;
+            animation-delay: -5s;
+        }
+
+        .blob-3 {
+            background: #8e44ad;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(30px, -50px) scale(1.1); }
+            66% { transform: translate(-20px, 20px) scale(0.9); }
+        }
+
+        /* Container */
+        .container {
+            max-width: 800px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff 0%, #a0a0b0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        /* Glass Cards */
+        .policy-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .policy-card:nth-child(1) { animation-delay: 0.2s; }
+        .policy-card:nth-child(2) { animation-delay: 0.3s; }
+        .policy-card:nth-child(3) { animation-delay: 0.4s; }
+        .policy-card:nth-child(4) { animation-delay: 0.5s; }
+        .policy-card:nth-child(5) { animation-delay: 0.6s; }
+        .policy-card:nth-child(6) { animation-delay: 0.7s; }
+
+        .policy-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h2::before {
+            content: '';
+            display: block;
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(to bottom, var(--primary-accent), var(--secondary-accent));
+            border-radius: 2px;
+        }
+
+        p {
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        p:last-child {
+            margin-bottom: 0;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            color: var(--text-muted);
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        li::before {
+            content: '•';
+            color: var(--primary-accent);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .highlight-box {
+            background: rgba(255, 77, 109, 0.1);
+            border-left: 3px solid var(--primary-accent);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 10px;
+            color: #ffdae0;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 60px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            opacity: 0.6;
+            margin-bottom: 40px;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 2.2rem; }
+            .policy-card { padding: 25px; }
+            body { padding: 20px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>Privacy Policy</h1>
+            <p>Transparency, trust, and total privacy for your relationship.</p>
+        </header>
+
+        <div id="content">
+            <!-- Content injected via JS or static below -->
+            <section class="policy-card">
+                <h2>1. Introduction</h2>
+                <p>Welcome to <strong>Deeplee Ask</strong>. We are committed to protecting your personal information and your right to privacy. When you use our mobile application, you trust us with your relationship's most intimate questions. We take that trust seriously.</p>
+                <p>This Privacy Policy explains what information we collect, how we use it, and what rights you have in relation to it.</p>
+            </section>
+
+            <section class="policy-card">
+                <h2>2. Data We Do Not Collect</h2>
+                <p>We believe that your relationship is private. Therefore, <strong>Deeplee Ask follows a strict "Local-First" policy.</strong></p>
+                <div class="highlight-box">
+                    <p><strong>Your Secrets Stay With You.</strong> We do not collect, store, or transmit any of the answers, text entries, or "Situation Mode" predictions you input into the app. All user-generated content is stored locally on your device.</p>
+                </div>
+            </section>
+
+            <section class="policy-card">
+                <h2>3. Information We Automatically Collect</h2>
+                <p>While we do not collect your personal answers, we may collect minimal anonymous usage data to help us improve the app stability and performance. This includes:</p>
+                <ul>
+                    <li><strong>Device Information:</strong> Model, operating system version, and unique device identifiers (for crash reporting).</li>
+                    <li><strong>Usage Data:</strong> Anonymous metrics on which card decks are most popular or screens where crashes occur.</li>
+                </ul>
+                <p>This data is processed by standard third-party services like Google Play Services and does not identify you personally.</p>
+            </section>
+
+            <section class="policy-card">
+                <h2>4. Third-Party Services</h2>
+                <p>We may use third-party services that collect information used to identify you. Link to privacy policy of third party service providers used by the app:</p>
+                <ul>
+                    <li><a href="https://www.google.com/policies/privacy/" target="_blank" style="color: var(--secondary-accent); text-decoration: none;">Google Play Services</a></li>
+                </ul>
+            </section>
+
+            <section class="policy-card">
+                <h2>5. Security</h2>
+                <p>We value your trust in providing us your personal information, thus we are striving to use commercially acceptable means of protecting it. But remember that no method of transmission over the internet, or method of electronic storage is 100% secure and reliable, and we cannot guarantee its absolute security.</p>
+                <p>However, since your critical personal data (your answers) never leaves your device, the risk of data breach from our servers is effectively zero.</p>
+            </section>
+
+            <section class="policy-card">
+                <h2>6. Changes to This Policy</h2>
+                <p>We may update our Privacy Policy from time to time. Thus, you are advised to review this page periodically for any changes. We will notify you of any changes by posting the new Privacy Policy on this page.</p>
+                <p>This policy is effective as of 2026-01-14.</p>
+            </section>
+
+            <section class="policy-card">
+                <h2>7. Contact Us</h2>
+                <p>If you have any questions or suggestions about our Privacy Policy, do not hesitate to contact us.</p>
+                <p style="margin-top: 10px; color: var(--text-main);"><strong>Email:</strong> support@deepleeask.com</p>
+            </section>
+        </div>
+
+        <footer>
+            &copy; 2026 Deeplee Ask. All rights reserved.
+        </footer>
+    </div>
+
+    <script>
+        // Simple intersection observer for scroll animations
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Re-trigger animations if elements were manually hidden or for new elements
+            document.querySelectorAll('.policy-card').forEach(card => {
+                // Reset for GSAP-like feel if we wanted JS control, 
+                // but CSS animation handles load. 
+                // This observer is for scroll behavior if the list gets long.
+            });
+        });
+    </script>
+</body>
+</html>
